@@ -1,304 +1,622 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#111111" />
 
-<title>VORA MODA | Moda con Estilo</title>
+    <title>VORA MODA | Moda con Estilo</title>
+    <meta
+      name="description"
+      content="Vora Moda, tienda virtual de ropa para mujer y hombre. Compra fácil por WhatsApp."
+    />
 
-<meta name="description" content="Vora Moda - Tienda virtual de ropa para hombre y mujer">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-<link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-<div id="loader">
-    <div class="loader-logo">
-        VORA MODA
+  <body>
+    <div id="loader" role="status" aria-live="polite">
+      <div class="loader-logo">VORA MODA</div>
+      <span class="sr-only">Cargando tienda</span>
     </div>
-</div>
 
-<header class="header">
-
-    <div class="logo">
+    <header class="header">
+      <button
+        id="logoBtn"
+        class="logo"
+        type="button"
+        aria-label="Vora Moda, volver al inicio"
+      >
         VORA MODA
-    </div>
+      </button>
 
-    <nav class="desktop-nav">
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <button type="button" data-section="inicio">Inicio</button>
+        <button type="button" data-section="catalogo" data-gender="mujer">
+          Mujer
+        </button>
+        <button type="button" data-section="catalogo" data-gender="hombre">
+          Hombre
+        </button>
+      </nav>
 
-        <a href="#" onclick="showSection('inicio'); return false;">Inicio</a>
-        
-        <div class="nav-dropdown">
-            <a href="#" onclick="return false;">Catálogo <i class="fa-solid fa-chevron-down" style="font-size: 0.8em; margin-left: 3px;"></i></a>
-            <div class="nav-dropdown-content">
-                <a href="#" onclick="showSection('catalogo', 'mujer'); return false;">Mujer</a>
-                <a href="#" onclick="showSection('catalogo', 'hombre'); return false;">Hombre</a>
-            </div>
-        </div>
+      <div class="header-actions">
+        <button
+          id="adminBtn"
+          class="admin-trigger"
+          type="button"
+          aria-label="Abrir administración"
+          title="Administración"
+        >
+          <i class="fa-solid fa-lock" aria-hidden="true"></i>
+        </button>
 
-        <a href="#" onclick="cartSidebar.classList.add('active'); return false;">Carrito</a>
+        <button
+          id="cartBtn"
+          type="button"
+          aria-label="Abrir carrito, 0 productos"
+          aria-controls="cartSidebar"
+        >
+          <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+          <span id="cartCount" aria-hidden="true">0</span>
+        </button>
+      </div>
+    </header>
 
+    <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+    <nav
+      id="mobileMenu"
+      class="mobile-menu"
+      aria-label="Menú principal"
+      aria-hidden="true"
+      inert
+    >
+      <button type="button" data-section="inicio">
+        <i class="fa-solid fa-house" aria-hidden="true"></i> Inicio
+      </button>
+      <button type="button" data-section="catalogo" data-gender="mujer">
+        <i class="fa-solid fa-person-dress" aria-hidden="true"></i> Moda mujer
+      </button>
+      <button type="button" data-section="catalogo" data-gender="hombre">
+        <i class="fa-solid fa-shirt" aria-hidden="true"></i> Moda hombre
+      </button>
+      <button type="button" data-open-cart>
+        <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Mi carrito
+      </button>
     </nav>
 
-    <div class="header-actions">
+    <button
+      id="menuBtn"
+      class="mobile-menu-btn"
+      type="button"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="mobileMenu"
+    >
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
 
-        <button id="searchBtn">
-            <i class="fa-solid fa-magnifying-glass"></i>
-        </button>
+    <main>
+      <section id="inicio" class="hero">
+        <div class="hero-overlay"></div>
 
-        <button id="adminBtn">
-            <i class="fa-solid fa-lock"></i>
-        </button>
+        <div class="hero-content">
+          <span class="hero-kicker">Nueva colección</span>
+          <h1>Descubre tu mejor versión</h1>
+          <p>Moda moderna para mujeres y hombres que quieren destacar.</p>
 
-        <button id="cartBtn">
-
-            <i class="fa-solid fa-bag-shopping"></i>
-
-            <span id="cartCount">
-                0
-            </span>
-
-        </button>
-
-        </div>
-
-</header>
-
-<div id="mobileMenu" class="mobile-menu">
-
-    <a href="#" onclick="showSection('inicio'); closeMobileMenu(); return false;">
-        <i class="fa-solid fa-house"></i> Inicio
-    </a>
-    
-    <a href="#" onclick="document.getElementById('mobileCatSubmenu').classList.toggle('active'); return false;">
-        <i class="fa-solid fa-store"></i> Catálogo <i class="fa-solid fa-chevron-down" style="margin-left:auto;"></i>
-    </a>
-    <div id="mobileCatSubmenu" class="mobile-submenu">
-        <a href="#" onclick="showSection('catalogo', 'mujer'); closeMobileMenu(); return false;">Mujer</a>
-        <a href="#" onclick="showSection('catalogo', 'hombre'); closeMobileMenu(); return false;">Hombre</a>
-    </div>
-    
-    <a href="#" onclick="cartSidebar.classList.add('active'); closeMobileMenu(); return false;">
-        <i class="fa-solid fa-bag-shopping"></i> Carrito
-    </a>
-
-</div>
-
-<button id="menuBtn" class="mobile-menu-btn">
-    <i class="fa-solid fa-bars"></i>
-</button>
-
-
-<section id="inicio" class="hero">
-
-    <div class="hero-overlay"></div>
-
-    <div class="hero-content">
-
-        <h1>
-            Descubre tu mejor versión
-        </h1>
-
-        <p>
-            Moda moderna para mujeres y hombres que quieren destacar.
-        </p>
-
-        <div class="hero-socials">
-            <a href="https://wa.me/+573160673379" target="_blank" class="social-btn whatsapp">
-                <i class="fab fa-whatsapp"></i> WhatsApp
-            </a>
-            <a href="https://www.instagram.com/vora_moda/" target="_blank" class="social-btn instagram">
-                <i class="fab fa-instagram"></i> Instagram
-            </a>
-            <a href="https://www.tiktok.com/@vora_moda" target="_blank" class="social-btn tiktok">
-                <i class="fab fa-tiktok"></i> TikTok
-            </a>
-        </div>
-
-    </div>
-
-</section>
-
-<section id="catalogo" class="catalog-section" style="display: none;">
-    <div class="catalog-overlay"></div>
-
-    <div class="section-header">
-
-        <h2 id="catalogMainTitle">
-            Catálogo
-        </h2>
-
-        <p>
-            Encuentra tu estilo ideal.
-        </p>
-
-    </div>
-
-    <div id="productsGrid" class="products-grid"></div>
-
-</section>
-
-<div id="cartSidebar" class="cart-sidebar">
-
-    <div class="cart-header">
-
-        <h3>
-            Mi Carrito
-        </h3>
-
-        <button id="closeCart">
-            ✕
-        </button>
-
-    </div>
-
-    <div id="cartItems" class="cart-items">
-
-    </div>
-
-    <div class="cart-footer">
-
-        <div class="cart-total">
-
-            Total:
-
-            <span id="cartTotal">
-                $0
-            </span>
-
-        </div>
-
-        <button id="checkoutBtn">
-            Finalizar Compra
-        </button>
-
-    </div>
-
-</div>
-
-<div id="adminModal" class="admin-modal">
-
-    <div class="admin-container">
-
-        <div class="admin-header">
-
-            <h2>
-                Panel Administrador
-            </h2>
-
-            <button id="closeAdmin">
-                ✕
+          <div class="hero-actions">
+            <button
+              class="hero-primary"
+              type="button"
+              data-section="catalogo"
+              data-gender="mujer"
+            >
+              Ver colección
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </button>
+          </div>
 
+          <div
+            class="hero-socials"
+            role="group"
+            aria-label="Redes de Vora Moda"
+          >
+            <a
+              href="https://wa.me/573160673379"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn whatsapp"
+              aria-label="Contactar Vora Moda por WhatsApp"
+            >
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            </a>
+            <a
+              href="https://www.instagram.com/vora_moda/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn instagram"
+              aria-label="Visitar Instagram de Vora Moda"
+            >
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a
+              href="https://www.tiktok.com/@vora_moda"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn tiktok"
+              aria-label="Visitar TikTok de Vora Moda"
+            >
+              <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="catalogo" class="catalog-section" hidden>
+        <div class="catalog-overlay"></div>
+
+        <div class="section-header">
+          <span class="section-kicker">Vora Moda</span>
+          <h2 id="catalogMainTitle">Catálogo Mujer</h2>
+          <p>Encuentra tu estilo ideal.</p>
         </div>
 
-        <div class="admin-content">
+        <div class="catalog-controls">
+          <div class="gender-switch" role="group" aria-label="Cambiar catálogo">
+            <button
+              type="button"
+              class="gender-btn active"
+              data-gender-filter="mujer"
+            >
+              Mujer
+            </button>
+            <button
+              type="button"
+              class="gender-btn"
+              data-gender-filter="hombre"
+            >
+              Hombre
+            </button>
+          </div>
 
-            <form id="productForm">
+          <label class="sr-only" for="catalogSearch">Buscar productos</label>
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input
+              id="catalogSearch"
+              type="search"
+              placeholder="Buscar por nombre o código"
+              autocomplete="off"
+            />
+            <button
+              id="clearSearchBtn"
+              type="button"
+              aria-label="Limpiar búsqueda"
+              hidden
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
 
-                <input
+          <div class="catalog-meta">
+            <span id="productsCount">0 productos</span>
+            <label>
+              <span class="sr-only">Ordenar productos</span>
+              <select id="catalogSort">
+                <option value="featured">Orden recomendado</option>
+                <option value="price-asc">Menor precio</option>
+                <option value="price-desc">Mayor precio</option>
+                <option value="name">Nombre A-Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div
+          id="catalogStatus"
+          class="catalog-status"
+          role="status"
+          aria-live="polite"
+        ></div>
+        <div id="productsGrid" class="products-grid"></div>
+      </section>
+    </main>
+
+    <aside
+      id="cartSidebar"
+      class="cart-sidebar"
+      aria-labelledby="cartTitle"
+      aria-hidden="true"
+      inert
+    >
+      <div class="cart-header">
+        <div>
+          <span class="eyebrow">Tu selección</span>
+          <h2 id="cartTitle">Mi carrito</h2>
+        </div>
+        <button id="closeCart" type="button" aria-label="Cerrar carrito">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div id="cartItems" class="cart-items" aria-live="polite"></div>
+
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span>Total</span>
+          <strong id="cartTotal">$0</strong>
+        </div>
+        <p class="cart-note">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Confirmarás
+          disponibilidad y domicilio por WhatsApp.
+        </p>
+        <button id="checkoutBtn" type="button" disabled>
+          Finalizar por WhatsApp
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </aside>
+
+    <div
+      id="adminModal"
+      class="admin-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="adminTitle"
+      aria-hidden="true"
+      inert
+    >
+      <div class="admin-container">
+        <form id="adminLoginView" class="admin-login-view">
+          <button
+            id="closeLoginBtn"
+            class="modal-close"
+            type="button"
+            aria-label="Cerrar acceso"
+          >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+          <div class="admin-login-icon">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          </div>
+          <h2 id="adminTitle">Acceso restringido</h2>
+          <p>Ingresa con la cuenta autorizada de Vora Moda.</p>
+
+          <label for="adminEmail">Correo</label>
+          <input
+            type="email"
+            id="adminEmail"
+            placeholder="Correo de propietario"
+            autocomplete="username"
+            required
+          />
+
+          <label for="adminPassword">Contraseña</label>
+          <div class="password-field">
+            <input
+              type="password"
+              id="adminPassword"
+              placeholder="Contraseña"
+              autocomplete="current-password"
+              required
+            />
+            <button
+              id="togglePasswordBtn"
+              type="button"
+              aria-label="Mostrar contraseña"
+            >
+              <i class="fa-solid fa-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <p id="loginError" class="form-error" role="alert" hidden></p>
+          <button id="loginSubmitBtn" class="btn-modern-submit" type="submit">
+            <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+            Ingresar
+          </button>
+        </form>
+
+        <div id="adminAppView" class="admin-app-view" hidden>
+          <div class="admin-header">
+            <div>
+              <span class="eyebrow">Gestión privada</span>
+              <h2>
+                <i class="fa-solid fa-sliders" aria-hidden="true"></i> Panel
+                Admin
+              </h2>
+            </div>
+            <div class="admin-header-actions">
+              <button
+                id="logoutBtn"
+                type="button"
+                aria-label="Cerrar sesión"
+                title="Cerrar sesión"
+              >
+                <i
+                  class="fa-solid fa-arrow-right-from-bracket"
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <button id="closeAdmin" type="button" aria-label="Cerrar panel">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="admin-tabs"
+            role="tablist"
+            aria-label="Secciones de administración"
+          >
+            <button
+              class="tab-btn active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-tab="productos"
+            >
+              Productos
+            </button>
+            <button
+              class="tab-btn"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-tab="inventario"
+            >
+              Inventario
+            </button>
+          </div>
+
+          <div class="admin-content">
+            <section
+              id="tab-productos"
+              class="tab-content active"
+              role="tabpanel"
+            >
+              <form id="productForm">
+                <div id="productFormTitle" class="form-group-title">
+                  Nuevo producto
+                </div>
+                <label class="input-full"
+                  >Nombre
+                  <input
                     type="text"
                     id="productName"
-                    placeholder="Nombre del producto"
+                    placeholder="Ej. Vestido Aurora"
+                    maxlength="80"
                     required
-                >
-
-                <input
+                  />
+                </label>
+                <label
+                  >Código
+                  <input
                     type="text"
-                    id="productImage"
-                    placeholder="URL de la imagen"
+                    id="productCode"
+                    placeholder="VM-001"
+                    maxlength="30"
                     required
-                >
-
-                <input
+                  />
+                </label>
+                <label
+                  >Precio de venta
+                  <input
                     type="number"
-                    id="productPrice"
-                    placeholder="Precio"
+                    id="productPriceInput"
+                    placeholder="$"
+                    min="0"
+                    step="100"
                     required
-                >
-
-                <select id="productCategory">
-
-                    <option value="blusas">Blusas</option>
-                    <option value="camisas">Camisas</option>
-                    <option value="pantalones">Pantalones</option>
-                    <option value="vestidos">Vestidos</option>
-                    <option value="conjuntos">Conjuntos</option>
-                    <option value="chaquetas">Chaquetas</option>
-                    <option value="accesorios">Accesorios</option>
-
-                </select>
-
-                <select id="productGender">
-
+                  />
+                </label>
+                <label
+                  >Talla
+                  <input
+                    type="text"
+                    id="productSize"
+                    placeholder="S, M, L"
+                    maxlength="40"
+                    required
+                  />
+                </label>
+                <label
+                  >Color
+                  <input
+                    type="text"
+                    id="productColor"
+                    placeholder="Negro"
+                    maxlength="50"
+                    required
+                  />
+                </label>
+                <label
+                  >Catálogo
+                  <select id="productGender">
                     <option value="mujer">Mujer</option>
                     <option value="hombre">Hombre</option>
+                  </select>
+                </label>
+                <label
+                  >Existencias iniciales
+                  <input
+                    type="number"
+                    id="productStock"
+                    value="1"
+                    min="0"
+                    step="1"
+                    required
+                  />
+                </label>
+                <label class="input-full"
+                  >Imágenes
+                  <input
+                    type="file"
+                    id="productImageFile"
+                    class="file-modern"
+                    accept="image/jpeg,image/png,image/webp"
+                    multiple
+                    required
+                  />
+                  <span class="field-hint"
+                    >Hasta 4 imágenes. Se optimizan automáticamente para cargar
+                    rápido.</span
+                  >
+                </label>
 
-                </select>
+                <div
+                  id="currentProductImages"
+                  class="current-product-images input-full"
+                  hidden
+                ></div>
 
-                <button type="submit">
-                    Guardar Producto
+                <button type="submit" class="btn-modern-submit">
+                  <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+                  Guardar producto
                 </button>
+                <button
+                  id="cancelProductEditBtn"
+                  class="btn-secondary input-full"
+                  type="button"
+                  hidden
+                >
+                  Cancelar edición
+                </button>
+              </form>
+              <div id="adminProductsList"></div>
+            </section>
 
-            </form>
-
-            <div id="adminProducts">
-
-            </div>
-
+            <section
+              id="tab-inventario"
+              class="tab-content"
+              role="tabpanel"
+              hidden
+            >
+              <div class="finance-dashboard-grid two-columns">
+                <div class="finance-card-dark">
+                  <span class="finance-card-label">Prendas disponibles</span>
+                  <strong id="invCount" class="finance-card-val white"
+                    >0</strong
+                  >
+                </div>
+                <div class="finance-card-dark">
+                  <span class="finance-card-label">Valor del inventario</span>
+                  <strong id="invProfit" class="finance-card-val">$0</strong>
+                </div>
+              </div>
+              <div id="adminInventoryList"></div>
+            </section>
+          </div>
         </div>
-
+      </div>
     </div>
 
-</div>
-
-<a
-href="https://wa.me/+573160673379"
-class="whatsapp-btn"
-target="_blank"
->
-
-<i class="fab fa-whatsapp"></i>
-
-</a>
-
-<footer>
-
-    <div class="footer-logo">
-        VORA MODA
+    <div
+      id="imageViewer"
+      class="image-viewer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Galería del producto"
+      aria-hidden="true"
+      inert
+    >
+      <button
+        id="closeImageViewer"
+        class="image-viewer-close"
+        type="button"
+        aria-label="Cerrar galería"
+      >
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <button
+        id="prevImageBtn"
+        class="image-nav prev"
+        type="button"
+        aria-label="Imagen anterior"
+      >
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <img
+        id="viewerImage"
+        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+        alt=""
+      />
+      <button
+        id="nextImageBtn"
+        class="image-nav next"
+        type="button"
+        aria-label="Siguiente imagen"
+      >
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+      <span id="viewerCounter" class="viewer-counter"></span>
     </div>
 
-    <div class="socials">
+    <div
+      id="toastRegion"
+      class="toast-region"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
 
-        <a href="https://www.instagram.com/vora_moda/" target="_blank">
-            <i class="fab fa-instagram"></i>
+    <a
+      href="https://wa.me/573160673379"
+      class="whatsapp-btn"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Contactar por WhatsApp"
+    >
+      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <footer>
+      <div class="footer-logo">VORA MODA</div>
+      <p class="footer-copy">Moda que habla por ti.</p>
+      <div class="socials">
+        <a
+          href="https://www.instagram.com/vora_moda/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+        >
+          <i class="fa-brands fa-instagram" aria-hidden="true"></i>
         </a>
-
-        <a href="https://www.tiktok.com/@vora_moda" target="_blank">
-            <i class="fab fa-tiktok"></i>
+        <a
+          href="https://www.tiktok.com/@vora_moda"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="TikTok"
+        >
+          <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
         </a>
-
-        <a href="#">
-            <i class="fab fa-facebook"></i>
+        <a
+          href="https://wa.me/573160673379"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp"
+        >
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
         </a>
+      </div>
+      <p>© 2026 Vora Moda · Todos los derechos reservados.</p>
+    </footer>
 
-    </div>
-
-    <p>
-        © 2026 Vora Moda - Todos los derechos reservados.
-    </p>
-
-</footer>
-
-<script type="module" src="app.js"></script>
-
-</body>
+    <script type="module" src="app.js"></script>
+  </body>
 </html>
